@@ -1,150 +1,266 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+/* ── 主視覺 ── */
+.hero {
+  position: relative;
+  aspect-ratio: 1920 / 584;
+  overflow: hidden;
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+/* 桌機：文字已在圖片中，僅保留給螢幕閱讀器 */
+.heroCopy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
+.heroTitle {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 40px;
+  color: var(--color-text);
+}
+
+.heroText {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-muted);
+}
+
+/* ── 最新活動 ── */
+.promos {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
   gap: 24px;
+  padding: 32px 0 24px;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 560px) 300px;
+  column-gap: 4px;
+  align-items: start;
+  height: 224px;
+  padding: 26px;
+  background: var(--color-surface);
+  border: 3px solid var(--color-card-border);
+  border-radius: var(--radius-16);
+  box-shadow: var(--shadow-promo);
+  overflow: hidden;
+}
+
+.cardMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.cardMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 0%,
+    var(--color-surface) 62%,
+    rgba(205, 241, 241, 0) 82%,
+    rgba(205, 241, 241, 0) 100%
+  );
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardCopy,
+.cardAction {
+  position: relative;
+}
+
+.cardCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 32px;
   line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+  color: var(--color-text);
 }
 
-.intro p {
-  max-width: 440px;
+.cardDesc {
   font-size: 18px;
   line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+  color: var(--color-muted);
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
+.cardFeatures {
   font-size: 14px;
+  line-height: 22px;
+  color: var(--color-muted);
 }
 
-.ctas a {
+.mobileBreak {
+  display: none;
+}
+
+.cardAction {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
+  gap: 12px;
+}
+
+.price {
+  height: 92px;
+  text-align: center;
+}
+
+.priceValue {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 36px;
+  color: var(--color-text);
+}
+
+.priceNote {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-muted);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 48px;
+  border-radius: var(--radius-8);
+  background: var(--gradient-accent);
+  box-shadow: var(--shadow-accent);
+  font-size: 16px;
   font-weight: 500;
+  line-height: 24px;
+  color: var(--color-on-accent);
+  transition: filter 0.15s, transform 0.15s;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+/* ── 手機 ── */
+@media (max-width: 767px) {
+  .hero {
+    aspect-ratio: 390 / 420;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-}
-
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+  .heroCopy {
+    left: 16px;
+    right: 16px;
+    top: 56.2%;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .promos {
+    gap: 20px;
+    padding: 24px 0;
   }
-}
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 0 0 27px;
+  }
+
+  .cardMedia {
+    position: relative;
+    inset: auto;
+    height: 152px;
+    margin: -3px -3px 0;
+  }
+
+  .cardMedia::after {
+    content: none;
+  }
+
+  .cardCopy {
+    gap: 8px;
+    padding: 16px 17px 0;
+  }
+
+  .cardTitle {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .cardDesc {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .cardFeatures {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .descSep {
+    display: none;
+  }
+
+  .mobileBreak {
+    display: inline;
+  }
+
+  .cardAction {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 17px 0;
+  }
+
+  .price {
+    flex: 1;
+    height: auto;
+    text-align: left;
+  }
+
+  .priceValue {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .priceNote {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .button {
+    width: 136px;
+    height: 44px;
+  }
 }

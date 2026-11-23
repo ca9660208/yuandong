@@ -1,0 +1,138 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 48px 0;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  border-radius: var(--radius-16);
+  background: var(--color-surface);
+  filter: drop-shadow(0 4px 6px rgba(41, 48, 54, 0.08));
+}
+
+.media {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 672 / 261;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.copy {
+  min-height: 111px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 48px;
+  color: var(--color-text);
+}
+
+.text {
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 22px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #fff;
+  white-space: nowrap;
+  transition: filter 0.15s, transform 0.15s;
+}
+
+.pill:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.line {
+  background: var(--color-line);
+  box-shadow: var(--shadow-line);
+}
+
+.accent {
+  background: var(--gradient-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+@media (max-width: 767px) {
+  .list {
+    gap: 32px;
+    padding: 24px 0;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .media {
+    flex: none;
+    aspect-ratio: auto;
+    height: 127px;
+  }
+
+  .copy {
+    min-height: 0;
+  }
+
+  .title {
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,315 @@
+/* ── 主視覺 ── */
+.hero {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(231, 249, 249, 0.92) 0%,
+    rgba(231, 249, 249, 0.85) 38%,
+    rgba(231, 249, 249, 0) 60%
+  );
+}
+
+.heroInner {
+  position: relative;
+  padding-top: 152px;
+}
+
+.heroTitle {
+  width: min(720px, 50%);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 68px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+/* ── 教室資訊與地圖 ── */
+.classroom {
+  scroll-margin-top: 16px;
+}
+
+.infoSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 0 24px;
+}
+
+.infoCard {
+  display: flex;
+  height: 304px;
+  border-radius: var(--radius-16);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 48px 48px 0;
+}
+
+.info dt {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-muted);
+}
+
+.phone {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 36px;
+  color: var(--color-text);
+}
+
+.address {
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--color-text);
+}
+
+/* 地圖佔位 */
+.map {
+  position: relative;
+  flex: 1;
+  background: var(--color-subtle);
+  overflow: hidden;
+}
+
+.road {
+  position: absolute;
+  background: var(--color-surface);
+}
+
+.roadH1,
+.roadH2 {
+  left: 0;
+  right: 0;
+  height: 24px;
+}
+
+.roadH1 {
+  top: 76px;
+}
+
+.roadH2 {
+  top: 219px;
+}
+
+.roadV1,
+.roadV2 {
+  top: 0;
+  bottom: 0;
+  width: 28px;
+}
+
+.roadV1 {
+  left: 26%;
+}
+
+.roadV2 {
+  left: 75%;
+}
+
+.pin {
+  position: absolute;
+  left: 53%;
+  top: 112px;
+}
+
+.mapNote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* ── 官方 LINE ── */
+.lineSection {
+  padding: 24px 0 64px;
+}
+
+.lineCard {
+  display: flex;
+  align-items: center;
+  height: 288px;
+  border-radius: var(--radius-16);
+  background: var(--color-surface);
+  filter: drop-shadow(0 4px 6px rgba(41, 48, 54, 0.08));
+}
+
+.lineTitle,
+.qrWrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.lineTitle {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 48px;
+  color: var(--color-text);
+}
+
+/* ── 追蹤我們 ── */
+.follow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 0 64px;
+}
+
+.socials {
+  display: flex;
+  gap: 24px;
+}
+
+.socials a {
+  transition: opacity 0.15s;
+}
+
+.socials a:hover {
+  opacity: 0.7;
+}
+
+.socialIcon {
+  width: 48px;
+  height: 48px;
+}
+
+/* ── 手機 ── */
+@media (max-width: 767px) {
+  .hero {
+    height: 288px;
+  }
+
+  .heroImage {
+    object-position: center;
+  }
+
+  .heroOverlay {
+    background: linear-gradient(
+      180deg,
+      rgba(231, 249, 249, 0) 0%,
+      rgba(231, 249, 249, 0) 38%,
+      rgba(231, 249, 249, 0.88) 58%,
+      rgba(231, 249, 249, 0.95) 100%
+    );
+  }
+
+  .heroTitle {
+    width: 100%;
+    font-size: 28px;
+    line-height: 40px;
+  }
+
+  .infoSection {
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .infoCard {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .info {
+    flex: none;
+    height: 208px;
+    gap: 16px;
+    padding: 24px 24px 0;
+  }
+
+  .phone {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .address {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .map {
+    flex: none;
+    height: 240px;
+  }
+
+  .roadH1 {
+    top: 60px;
+  }
+
+  .roadH2 {
+    top: 173px;
+  }
+
+  .pin {
+    top: 89px;
+  }
+
+  .mapNote {
+    bottom: 14px;
+  }
+
+  .lineSection {
+    padding: 24px 0 40px;
+  }
+
+  .lineCard {
+    flex-direction: column;
+    gap: 16px;
+    height: 416px;
+    padding: 24px 0;
+  }
+
+  .lineTitle {
+    flex: none;
+    height: 160px;
+    align-items: center;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .qrWrap {
+    flex: none;
+  }
+
+  .follow {
+    gap: 24px;
+    padding: 24px 0 40px;
+  }
+
+  .socials {
+    gap: 16px;
+  }
+
+  .socialIcon {
+    width: 40px;
+    height: 40px;
+  }
+}

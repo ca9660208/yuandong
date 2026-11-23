@@ -1,0 +1,237 @@
+.cover {
+  object-fit: cover;
+}
+
+/* ── 左文右圖 ── */
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 492px;
+  padding: 48px 0;
+}
+
+.poem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 81px;
+  padding-left: 26px;
+}
+
+.mobileHeading {
+  /* 桌機以詩句呈現；標題只給螢幕閱讀器 */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.poemLine {
+  font-size: 48px;
+  line-height: 32px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* 階梯式排列，依 Figma 每行向右位移 */
+.poemLine:nth-of-type(2) {
+  margin-left: 25.2%;
+}
+
+.poemLine:nth-of-type(3) {
+  margin-left: 49%;
+}
+
+.introMedia {
+  position: relative;
+  flex-shrink: 0;
+  width: min(458px, 40%);
+  aspect-ratio: 458 / 396;
+  overflow: hidden;
+}
+
+/* ── 品牌故事 ── */
+.story,
+.closing {
+  padding: 48px 0;
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--color-ink);
+}
+
+.story p + p {
+  margin-top: 32px;
+}
+
+.closing {
+  text-align: center;
+}
+
+/* ── 服務理念 ── */
+.values {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 24px 0;
+}
+
+.valuesMedia {
+  position: relative;
+  flex: 0 0 672px;
+  max-width: 47%;
+  height: 440px;
+  overflow: hidden;
+}
+
+.valuesImage {
+  object-fit: cover;
+  object-position: center 19%;
+}
+
+.valuesCopy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--color-muted);
+}
+
+.valuesTitle {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 31px;
+  line-height: 48px;
+  color: var(--color-text);
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.valuesList p + p {
+  margin-top: 32px;
+}
+
+/* ── 雙卡 ── */
+.cards {
+  display: flex;
+  gap: 32px;
+  padding: 48px 0;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--color-ink);
+}
+
+.cardMedia {
+  position: relative;
+  height: 396px;
+  overflow: hidden;
+}
+
+/* ── 手機 ── */
+@media (max-width: 767px) {
+  .intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    min-height: 0;
+    padding: 24px 0;
+  }
+
+  .poem {
+    gap: 0;
+    padding-left: 0;
+  }
+
+  .mobileHeading {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin-bottom: 28px;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 36px;
+    color: var(--color-text);
+  }
+
+  .poemLine,
+  .poemLine:nth-of-type(2),
+  .poemLine:nth-of-type(3) {
+    margin-left: 0;
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .introMedia {
+    width: 100%;
+    aspect-ratio: auto;
+    height: 201px;
+  }
+
+  .story,
+  .closing {
+    padding: 24px 0;
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .story p + p,
+  .valuesList p + p {
+    margin-top: 28px;
+  }
+
+  .values {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .valuesMedia {
+    flex: none;
+    max-width: none;
+    height: 240px;
+  }
+
+  .valuesCopy {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .valuesTitle {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .cards {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+  }
+
+  .card {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .cardMedia {
+    height: 201px;
+  }
+}
