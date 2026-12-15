@@ -31,7 +31,7 @@ export default function AboutPage() {
       {/* 左文右圖 */}
       <section className={`container ${styles.intro}`}>
         <div className={styles.poem}>
-          <h1 className={styles.mobileHeading}>關於我們</h1>
+          <h1 className={styles.srOnly}>關於我們</h1>
           {POEM.map((line) => (
             <p key={line} className={styles.poemLine}>
               {line}

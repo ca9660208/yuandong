@@ -41,7 +41,7 @@ export default function HomePage() {
       <section className={styles.hero}>
         <ResponsiveImage
           alt=""
-          desktop={{ src: "/images/home-hero-desktop.png", width: 3161, height: 962 }}
+          desktop={{ src: "/images/home-hero-desktop.png", width: 2132, height: 737 }}
           mobile={{ src: "/images/home-hero-mobile.png", width: 780, height: 840 }}
           className={styles.heroImage}
           priority

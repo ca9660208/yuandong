@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -59,14 +58,13 @@ export default function CoursesPage() {
               <h2 className={styles.title}>{course.title}</h2>
               <p className={styles.text}>{course.text}</p>
             </div>
-            {/* 依 Figma：導向各教室官方 LINE（目前連到聯絡頁的 QR 區塊） */}
             <div className={styles.actions}>
-              <Link href="/contact#linkou" className={`${styles.pill} ${styles.line}`}>
+              <a href="https://lin.ee/vB23raf" target="_blank" rel="noopener noreferrer" className={`${styles.pill} ${styles.line}`}>
                 林口教室 LINE
-              </Link>
-              <Link href="/contact#taoyuan" className={`${styles.pill} ${styles.accent}`}>
+              </a>
+              <a href="https://lin.ee/VUvtdtj" target="_blank" rel="noopener noreferrer" className={`${styles.pill} ${styles.accent}`}>
                 桃園教室 LINE
-              </Link>
+              </a>
             </div>
           </div>
         </article>

@@ -46,8 +46,14 @@
 
 .icons {
   display: flex;
-  gap: 16px;
-  height: 24px;
+  align-items: center;
+  gap: 12px;
+}
+
+.partner {
+  display: block;
+  height: 32px;
+  width: auto;
 }
 
 @media (max-width: 767px) {

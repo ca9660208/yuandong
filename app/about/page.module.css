@@ -20,8 +20,8 @@
   padding-left: 26px;
 }
 
-.mobileHeading {
-  /* 桌機以詩句呈現；標題只給螢幕閱讀器 */
+.srOnly {
+  /* 頁面以詩句呈現；標題只給螢幕閱讀器 */
   position: absolute;
   width: 1px;
   height: 1px;
@@ -156,20 +156,6 @@
   .poem {
     gap: 0;
     padding-left: 0;
-  }
-
-  .mobileHeading {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    margin-bottom: 28px;
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 24px;
-    line-height: 36px;
-    color: var(--color-text);
   }
 
   .poemLine,

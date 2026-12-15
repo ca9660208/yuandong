@@ -14,11 +14,13 @@ export default function SiteFooter() {
         </div>
         <div className={styles.links}>
           <p className={styles.linksTitle}>相關連結</p>
-          {/* Figma 中為「連結佔位」，待提供實際連結後替換 */}
           <div className={styles.icons}>
-            {[1, 2, 3].map((n) => (
-              <Image key={n} src="/images/icon-link.svg" alt="" width={24} height={24} />
-            ))}
+            <a href="https://www.gugoodstudio.com/" target="_blank" rel="noopener noreferrer">
+              <Image src="/images/partner-gu.png" alt="GU" width={89} height={90} className={styles.partner} />
+            </a>
+            <a href="https://taipei-omnistudio.taipei/" target="_blank" rel="noopener noreferrer">
+              <Image src="/images/partner-os.svg" alt="OS" width={644} height={644} className={styles.partner} />
+            </a>
           </div>
         </div>
       </div>

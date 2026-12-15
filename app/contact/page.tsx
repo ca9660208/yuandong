@@ -14,7 +14,9 @@ const CLASSROOMS = [
     phone: "0932053605",
     contact: "林老師",
     address: "林口區仁愛路二段502號2樓之1",
+    mapQuery: "新北市林口區仁愛路二段502號",
     qr: "/images/qr-linkou.png",
+    line: "https://lin.ee/vB23raf",
   },
   {
     id: "taoyuan",
@@ -22,7 +24,9 @@ const CLASSROOMS = [
     phone: "0932053605",
     contact: "林老師",
     address: "桃園區大德一街91號1樓",
+    mapQuery: "桃園市桃園區大德一街91號",
     qr: "/images/qr-taoyuan.png",
+    line: "https://lin.ee/VUvtdtj",
   },
 ];
 
@@ -31,16 +35,17 @@ const SOCIALS = [
   { href: "https://www.instagram.com/ckp_martial_arts/", icon: "/images/icon-instagram.png", label: "Instagram" },
 ];
 
-/** Figma「地圖待調整」示意圖；之後換成實際地圖圖片或嵌入地圖 */
-function MapPlaceholder() {
+function GoogleMap({ name, query }: { name: string; query: string }) {
   return (
-    <div className={styles.map} aria-hidden>
-      <span className={`${styles.road} ${styles.roadH1}`} />
-      <span className={`${styles.road} ${styles.roadH2}`} />
-      <span className={`${styles.road} ${styles.roadV1}`} />
-      <span className={`${styles.road} ${styles.roadV2}`} />
-      <Image src="/images/icon-pin.svg" alt="" width={36} height={48} className={styles.pin} />
-      <p className={styles.mapNote}>地圖待調整</p>
+    <div className={styles.map}>
+      <iframe
+        title={`${name}地圖`}
+        src={`https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`}
+        className={styles.mapFrame}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+      />
     </div>
   );
 }
@@ -80,7 +85,7 @@ export default function ContactPage() {
                   <dd className={styles.address}>{room.address}</dd>
                 </div>
               </dl>
-              <MapPlaceholder />
+              <GoogleMap name={room.name} query={room.mapQuery} />
             </div>
           </section>
 
@@ -88,7 +93,9 @@ export default function ContactPage() {
             <div className={`container ${styles.lineCard}`}>
               <h2 className={styles.lineTitle}>{room.name}官方 LINE</h2>
               <div className={styles.qrWrap}>
-                <Image src={room.qr} alt={`${room.name}官方 LINE QR Code`} width={192} height={192} />
+                <a href={room.line} target="_blank" rel="noopener noreferrer" aria-label={`加入${room.name}官方 LINE`}>
+                  <Image src={room.qr} alt={`${room.name}官方 LINE QR Code`} width={192} height={192} />
+                </a>
               </div>
             </div>
           </section>
