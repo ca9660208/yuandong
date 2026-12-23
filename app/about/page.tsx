@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FOUNDER, pageMetadata } from "@/lib/site";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "關於元動力",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "關於元動力｜創辦人林政儒老師與武術教育理念",
+  description:
+    "元動力武藝空間由林政儒老師於 2018 年創立，專注 3～13 歲兒童武術與幼兒武術啟蒙，結合國術、防身術、翻滾、弓授道射箭與情緒教育，陪孩子培養專注、品格與自信。",
+  path: "/about",
+});
 
 const POEM = ["元亨利貞守乾坤", "動靜有常剛柔斷", "力冠群雄傳天下"];
 
 const STORY = [
-  "元動力武藝空間創立於 2018 年。創辦人林老師在正式成立教室前，曾背著器材穿梭於各幼兒園之間，擔任了五年的外聘武術教練。",
+  `元動力武藝空間創立於 2018 年。創辦人${FOUNDER}老師在正式成立教室前，曾背著器材穿梭於各幼兒園之間，擔任了五年的外聘武術教練。`,
   "那五年，林老師看著無數孩子從害羞畏縮，到能穩紮穩打地出拳、眼神散發自信。直到有一年，畢業典禮上武術表演完的孩子在台下低頭不語。林老師上前詢問孩子為什麼不開心，過了 5 秒，孩子仰著頭、眼角泛淚問：「老師，我上小學以後，還可不可以繼續跟你學武術？」",
   "這句純真的提問，成為元動力武藝誕生的契機。為了不讓孩子的學習在畢業後中斷，更希望能為孩子與家長打造一個安全、專業且充滿溫度的專屬基地，林老師於 2018 年正式創立了「元動力武藝」，並相繼於板橋、林口、桃園、雲林等地開設武藝空間，將這份對武藝的熱愛與堅持傳遞給更多家庭。",
 ];
@@ -21,8 +25,8 @@ const VALUES = [
 ];
 
 const CARDS = [
-  { src: "/images/about-kids.png", width: 1466, height: 788, text: "我們專注於 3～13 歲孩童武術啟蒙發展教育" },
-  { src: "/images/about-seniors.png", width: 2729, height: 1535, text: "我們陪伴年長者學習正確保健身體" },
+  { src: "/images/about-kids.png", width: 1466, height: 788, alt: "元動力學員參加國武術錦標賽合影", text: "我們專注於 3～13 歲孩童武術啟蒙發展教育" },
+  { src: "/images/about-seniors.png", width: 2729, height: 1535, alt: "林老師與年長學員課後合影", text: "我們陪伴年長者學習正確保健身體" },
 ];
 
 export default function AboutPage() {
@@ -62,7 +66,7 @@ export default function AboutPage() {
         <div className={styles.valuesMedia}>
           <Image
             src="/images/about-service.png"
-            alt="林老師帶領學員上課"
+            alt={`${FOUNDER}老師帶領學員上課`}
             fill
             sizes="(max-width: 767px) 100vw, 672px"
             className={styles.valuesImage}
@@ -93,7 +97,7 @@ export default function AboutPage() {
         {CARDS.map((card) => (
           <figure key={card.src} className={styles.card}>
             <div className={styles.cardMedia}>
-              <Image src={card.src} alt="" fill sizes="(max-width: 767px) 100vw, 704px" className={styles.cover} />
+              <Image src={card.src} alt={card.alt} fill sizes="(max-width: 767px) 100vw, 704px" className={styles.cover} />
             </div>
             <figcaption>{card.text}</figcaption>
           </figure>

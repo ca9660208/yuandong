@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import JsonLd from "@/components/JsonLd";
+import { KEYWORDS, SITE_NAME, SITE_URL, siteJsonLd } from "@/lib/site";
 import "./globals.css";
 
 const notoSans = Noto_Sans_TC({
@@ -19,17 +21,20 @@ const notoSerif = Noto_Serif_TC({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "元動力武藝空間",
-    template: "%s｜元動力武藝空間",
+    default: SITE_NAME,
+    template: `%s｜${SITE_NAME}`,
   },
-  description: "眼裡有光・心中有火・腳下有根。武藝・散打・翻滾・射箭・太極拳，幼稚園／國小／成人課程。",
+  applicationName: SITE_NAME,
+  keywords: KEYWORDS,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="zh-Hant" className={`${notoSans.variable} ${notoSerif.variable}`}>
+    <html lang="zh-Hant-TW" className={`${notoSans.variable} ${notoSerif.variable}`}>
       <body>
+        <JsonLd data={siteJsonLd} />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />

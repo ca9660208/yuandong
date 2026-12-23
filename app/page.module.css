@@ -165,8 +165,56 @@
   transform: translateY(-1px);
 }
 
+/* ── 認識元動力 ── */
+.features {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0 48px;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+
+.featureTitle {
+  margin-bottom: 8px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 36px;
+  color: var(--color-text);
+}
+
+.featureText {
+  color: var(--color-muted);
+}
+
 /* ── 手機 ── */
 @media (max-width: 767px) {
+  .features {
+    gap: 20px;
+    padding: 8px 0 40px;
+  }
+
+  .featureGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .featureTitle {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .featureText {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
   .hero {
     aspect-ratio: 390 / 420;
   }

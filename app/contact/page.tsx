@@ -1,38 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import SectionTitle from "@/components/SectionTitle";
+import { CLASSROOMS, FACEBOOK_URL, INSTAGRAM_URL, pageMetadata } from "@/lib/site";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "聯絡我們",
-};
-
-const CLASSROOMS = [
-  {
-    id: "linkou",
-    name: "林口教室",
-    phone: "0932053605",
-    contact: "林老師",
-    address: "林口區仁愛路二段502號2樓之1",
-    mapQuery: "新北市林口區仁愛路二段502號",
-    qr: "/images/qr-linkou.png",
-    line: "https://lin.ee/vB23raf",
-  },
-  {
-    id: "taoyuan",
-    name: "桃園教室",
-    phone: "0932053605",
-    contact: "林老師",
-    address: "桃園區大德一街91號1樓",
-    mapQuery: "桃園市桃園區大德一街91號",
-    qr: "/images/qr-taoyuan.png",
-    line: "https://lin.ee/VUvtdtj",
-  },
-];
+export const metadata: Metadata = pageMetadata({
+  title: "聯絡我們｜新北市林口武藝教室・桃園市桃園武藝教室",
+  description:
+    "元動力武藝空間林口教室位於新北市林口區仁愛路二段，桃園教室位於桃園市桃園區大德一街。兒童武術、幼兒武術、散打、射箭、太極拳與夏令營、冬令營，歡迎來電或加官方 LINE 詢問。",
+  path: "/contact",
+});
 
 const SOCIALS = [
-  { href: "https://www.facebook.com/profile.php?id=100067067222371", icon: "/images/icon-facebook.png", label: "Facebook" },
-  { href: "https://www.instagram.com/ckp_martial_arts/", icon: "/images/icon-instagram.png", label: "Instagram" },
+  { href: FACEBOOK_URL, icon: "/images/icon-facebook.png", label: "Facebook" },
+  { href: INSTAGRAM_URL, icon: "/images/icon-instagram.png", label: "Instagram" },
 ];
 
 function GoogleMap({ name, query }: { name: string; query: string }) {
