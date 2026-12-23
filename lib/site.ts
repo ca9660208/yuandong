@@ -1,15 +1,7 @@
 import type { Metadata } from "next";
 
-/**
- * 正式網址：部署時設定環境變數 NEXT_PUBLIC_SITE_URL（例：https://example.com）。
- * 未設定時，在 Vercel 上會使用專案的正式網域。
- */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000")
-).replace(/\/+$/, "");
+/** 正式網址：canonical、sitemap 與分享圖都以此為準；可用環境變數 NEXT_PUBLIC_SITE_URL 覆寫 */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://ckpspc.com").replace(/\/+$/, "");
 
 export const SITE_NAME = "元動力武藝空間";
 export const FOUNDER = "林政儒";
